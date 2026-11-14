@@ -6,7 +6,7 @@ import {
 	ActivityIndicator,
 	Animated,
 } from 'react-native';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router } from 'expo-router';
 import { getTodosLosPaises, Pais } from '../../lib/data';
 import Texto from '../../template/Texto';
 import { Add, Clock } from 'iconsax-react-nativejs';
@@ -39,7 +39,7 @@ export default function RapidaPage() {
 	const [correctas, setCorrectas] = useState(0);
 	const [timer, setTimer] = useState(0);
 
-	const contadorScale = useRef(new Animated.Value(1)).current;
+	const [contadorScale] = useState(() => new Animated.Value(1));
 	const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
 	// Carga todos los países
@@ -97,9 +97,10 @@ export default function RapidaPage() {
 			// Falla → detiene el cronómetro, muestra el rojo 1 seg y termina
 			if (timerRef.current) clearInterval(timerRef.current);
 			setTimeout(() => {
+				const partidaId = Date.now().toString();
 				router.replace({
 					pathname: '/rapida/resultado',
-					params: { correctas, tiempo: timer },
+					params: { correctas, tiempo: timer, partidaId },
 				});
 			}, 1000);
 		}

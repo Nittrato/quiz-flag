@@ -319,7 +319,7 @@ export default function NivelPage() {
 								onPress={() => handleSeleccionar(opcion.nombre)}
 								disabled={!!seleccionado}
 							>
-								<Texto className="text-primario text-h3 text-center px-2">
+								<Texto className="text-primario text-h4 text-center px-2">
 									{opcion.nombre}
 								</Texto>
 							</TouchableOpacity>
